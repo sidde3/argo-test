@@ -1,0 +1,5 @@
+# Avoid committing local secrets or kubeconfig
+*.pem
+*.key
+.env
+.env.*

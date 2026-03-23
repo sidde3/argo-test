@@ -1,0 +1,17 @@
+# Kustomize base: Keycloak instance CR for Red Hat build of Keycloak Operator.
+# Secrets (DB credentials, TLS) are not stored here — create them out-of-band
+# (see ../examples/ and README.md).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: keycloak
+
+resources:
+  - keycloak-instance.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/name: keycloak
+      app.kubernetes.io/managed-by: argocd
+    includeSelectors: true
+    includeTemplates: true

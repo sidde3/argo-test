@@ -1,0 +1,40 @@
+# AppProject: restricts Argo CD Applications to the keycloak namespace and this repo pattern.
+# Apply to openshift-gitops: oc apply -f argocd/appproject-keycloak.yaml -n openshift-gitops
+# Adjust `sourceRepos` to your Git URL(s).
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: keycloak
+  namespace: openshift-gitops
+spec:
+  description: Red Hat build of Keycloak GitOps (Kustomize)
+  sourceRepos:
+    - "*"
+  destinations:
+    - namespace: keycloak
+      server: https://kubernetes.default.svc
+  namespaceResourceWhitelist:
+    - group: k8s.keycloak.org
+      kind: Keycloak
+    - group: k8s.keycloak.org
+      kind: KeycloakRealmImport
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Secret
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: route.openshift.io
+      kind: Route
+    - group: networking.k8s.io
+      kind: Ingress
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+    # Optional: if GitOps manages Vault → Secret sync in this namespace (see docs/VAULT.md)
+    - group: external-secrets.io
+      kind: ExternalSecret
+    - group: secrets.hashicorp.com
+      kind: VaultStaticSecret
+  clusterResourceWhitelist: []
